@@ -78,16 +78,16 @@ static void gigabyte_kbd_touchpad_toggle_driver(struct work_struct *work)
 	} else if (gigabyte_kbd_touchpad_driver) {
 		/* Toggle on by attaching its original driver again. */
 		err = device_driver_attach(gigabyte_kbd_touchpad_driver,
-					   gigabyte_kbd_touchpad_device);
+						   gigabyte_kbd_touchpad_device);
 		(void)err;
 	}
 }
 
 /* Device operations must run outside the HID event handler context. */
 static DECLARE_WORK(gigabyte_kbd_backlight_toggle_work,
-		    gigabyte_kbd_backlight_toggle);
+		gigabyte_kbd_backlight_toggle);
 static DECLARE_WORK(gigabyte_kbd_touchpad_toggle_driver_work,
-		    gigabyte_kbd_touchpad_toggle_driver);
+		gigabyte_kbd_touchpad_toggle_driver);
 
 static void gigabyte_kbd_emit_key(unsigned int key)
 {
@@ -119,8 +119,10 @@ static int gigabyte_kbd_raw_event(struct hid_device *hdev,
 		rd[0] = 0x03;
 		rd[1] = 0x70;
 		rd[2] = 0x00;
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 4, 0);
+#elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0)
+		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 0);
 #else
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 0);
 #endif
@@ -133,8 +135,10 @@ static int gigabyte_kbd_raw_event(struct hid_device *hdev,
 		rd[0] = 0x03;
 		rd[1] = 0x6f;
 		rd[2] = 0x00;
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 4, 0);
+#elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0)
+		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 0);
 #else
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 0);
 #endif
@@ -167,7 +171,7 @@ static int gigabyte_kbd_raw_event(struct hid_device *hdev,
 }
 
 static int gigabyte_kbd_match_touchpad_device(struct device *dev,
-					      const void *data)
+						      const void *data)
 {
 	struct acpi_device *acpi = ACPI_COMPANION(dev);
 	const char *hid;
@@ -209,8 +213,8 @@ static int gigabyte_kbd_probe(struct hid_device *hdev,
 
 	if (!gigabyte_kbd_touchpad_device) {
 		gigabyte_kbd_touchpad_device = bus_find_device(&i2c_bus_type, NULL,
-							      NULL,
-							      gigabyte_kbd_match_touchpad_device);
+						      NULL,
+						      gigabyte_kbd_match_touchpad_device);
 		if (gigabyte_kbd_touchpad_device)
 			gigabyte_kbd_touchpad_driver =
 				gigabyte_kbd_touchpad_device->driver;
