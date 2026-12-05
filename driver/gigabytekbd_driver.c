@@ -119,7 +119,7 @@ static int gigabyte_kbd_raw_event(struct hid_device *hdev,
 		rd[0] = 0x03;
 		rd[1] = 0x70;
 		rd[2] = 0x00;
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 4, 0);
 #elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0)
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 0, 0);
@@ -135,7 +135,7 @@ static int gigabyte_kbd_raw_event(struct hid_device *hdev,
 		rd[0] = 0x03;
 		rd[1] = 0x6f;
 		rd[2] = 0x00;
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 4, 0);
 #elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 8, 0)
 		hid_report_raw_event(hdev, HID_INPUT_REPORT, rd, 4, 0, 0);
