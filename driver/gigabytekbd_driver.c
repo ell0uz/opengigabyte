@@ -111,6 +111,10 @@ static int gigabyte_kbd_raw_event(struct hid_device *hdev,
 	hidraw = make_u32(rd[0], rd[1], rd[2], rd[3]);
 
 	switch (hidraw) {
+	case HIDRAW_FN_ESC:
+		gigabyte_kbd_emit_key(KEY_PROG2);
+		return 1;
+
 	case HIDRAW_FN_F2:
 		gigabyte_kbd_emit_key(KEY_WLAN);
 		return 1;
@@ -229,6 +233,7 @@ static int gigabyte_kbd_probe(struct hid_device *hdev,
 		input_set_capability(hidinput->input, EV_KEY, KEY_WLAN);
 		input_set_capability(hidinput->input, EV_KEY, KEY_SWITCHVIDEOMODE);
 		input_set_capability(hidinput->input, EV_KEY, KEY_RFKILL);
+		input_set_capability(hidinput->input, EV_KEY, KEY_PROG2);
 		if (!gigabyte_kbd_input_device)
 			gigabyte_kbd_input_device = hidinput->input;
 	}
